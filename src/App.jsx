@@ -1232,7 +1232,7 @@ export default function App() {
 
       if (sbError) {
         if (sbError.message.toLowerCase().includes('email not confirmed')) {
-          setError('Your email is not confirmed yet. Check your inbox for the confirmation link 📧 — or go to Supabase Dashboard → Authentication → Users and manually confirm your account.');
+          setError('Your email is not confirmed yet. Check your inbox for the confirmation link 📧');
         } else if (sbError.message.toLowerCase().includes('invalid login credentials')) {
           setError('Incorrect email or password. Please try again 🌧️');
         } else {
