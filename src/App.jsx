@@ -29,20 +29,29 @@ const THEMES = {
   },
   studyLight: {
     label: "Focus Light",
-    bg: "#F5F1FB", bgSoft: "#EAE1F7", card: "#FFFFFF",
-    text: "#3B3752", textSoft: "#8A85A8",
-    primary: "#9B7FD4", primaryDeep: "#7F5FC0", primarySoft: "#E4DAF7",
-    accent: "#E29AC0", success: "#5FBE8D", warn: "#E8A165",
-    border: "#E4DAF7", shadow: "rgba(155,127,212,0.18)",
+    bg: "#F0F4FF", bgSoft: "#E0E9FE", card: "#FFFFFF",
+    text: "#1E293B", textSoft: "#64748B",
+    primary: "#3B82F6", primaryDeep: "#2563EB", primarySoft: "#DBEAFE",
+    accent: "#60A5FA", success: "#5FBE8D", warn: "#F0A868",
+    border: "#DBEAFE", shadow: "rgba(37,99,235,0.18)",
   },
   studyDark: {
     label: "Focus Dark",
-    bg: "#161428", bgSoft: "#1F1C36", card: "#211E3B",
-    text: "#E9E5F7", textSoft: "#A6A0C9",
-    primary: "#B18CF0", primaryDeep: "#C7A8FF", primarySoft: "#332C56",
-    accent: "#E29AC0", success: "#7FDCAA", warn: "#F3B981",
-    border: "#332C56", shadow: "rgba(0,0,0,0.4)",
+    bg: "#0F172A", bgSoft: "#1E293B", card: "#1E293B",
+    text: "#F8FAFC", textSoft: "#94A3B8",
+    primary: "#60A5FA", primaryDeep: "#93C5FD", primarySoft: "#1E3A8A",
+    accent: "#93C5FD", success: "#7FDCAA", warn: "#F3B981",
+    border: "#334155", shadow: "rgba(0,0,0,0.4)",
   },
+};
+
+const getIconFilter = (mode) => {
+  if (mode === "study") {
+    // Dynamic vibrant blue color tint for Study mode
+    return "hue-rotate(200deg) saturate(2.5) brightness(0.95) drop-shadow(0 4px 12px rgba(59,130,246,0.3))";
+  }
+  // Dynamic cute pink color tint for Cute mode
+  return "hue-rotate(0deg) saturate(1.2) drop-shadow(0 4px 12px rgba(255,111,165,0.25))";
 };
 
 const FONT_IMPORT = `@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');`;
@@ -435,7 +444,7 @@ function Field({ icon, label, type, value, onChange, t, placeholder, toggle }) {
   );
 }
 
-function LoginPage({ t, onLogin, goSignup, error, infoMessage, loading }) {
+function LoginPage({ t, mode, onLogin, goSignup, error, infoMessage, loading }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -443,7 +452,7 @@ function LoginPage({ t, onLogin, goSignup, error, infoMessage, loading }) {
   return (
     <AuthShell t={t}>
       <div style={{ textAlign: "center", marginBottom: 18 }}>
-        <img src="/p__2_-removebg-preview.png" alt="SarFaGo Logo" style={{ width: 105, height: 105, objectFit: "contain", dropShadow: "0 4px 12px rgba(255,111,165,0.25)" }} />
+        <img src="/p__2_-removebg-preview.png" alt="SarFaGo Logo" style={{ width: 105, height: 105, objectFit: "contain", filter: getIconFilter(mode), transition: "filter 0.3s ease" }} />
         <h1 style={{ fontFamily: "'Baloo 2', cursive", color: t.primaryDeep, fontSize: 30, margin: "4px 0 2px" }}>
           SarFaGo
         </h1>
@@ -495,7 +504,7 @@ function LoginPage({ t, onLogin, goSignup, error, infoMessage, loading }) {
   );
 }
 
-function SignupPage({ t, onSignup, goLogin, error, loading }) {
+function SignupPage({ t, mode, onSignup, goLogin, error, loading }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -504,7 +513,7 @@ function SignupPage({ t, onSignup, goLogin, error, loading }) {
   return (
     <AuthShell t={t}>
       <div style={{ textAlign: "center", marginBottom: 18 }}>
-        <img src="/p__2_-removebg-preview.png" alt="SarFaGo Logo" style={{ width: 105, height: 105, objectFit: "contain", dropShadow: "0 4px 12px rgba(255,111,165,0.25)" }} />
+        <img src="/p__2_-removebg-preview.png" alt="SarFaGo Logo" style={{ width: 105, height: 105, objectFit: "contain", filter: getIconFilter(mode), transition: "filter 0.3s ease" }} />
         <h1 style={{ fontFamily: "'Baloo 2', cursive", color: t.primaryDeep, fontSize: 28, margin: "4px 0 2px" }}>
           Join SarFaGo
         </h1>
@@ -899,7 +908,7 @@ function Dashboard({
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12, marginBottom: 18 }}>
           <div>
             <h1 style={{ fontFamily: "'Baloo 2', cursive", color: t.primaryDeep, fontSize: 28, margin: 0, display: "flex", alignItems: "center", gap: 10 }}>
-              <img src="/p__2_-removebg-preview.png" alt="SarFaGo Logo" style={{ width: 48, height: 48, objectFit: "contain" }} />
+              <img src="/p__2_-removebg-preview.png" alt="SarFaGo Logo" style={{ width: 48, height: 48, objectFit: "contain", filter: getIconFilter(mode), transition: "filter 0.3s ease" }} />
               SarFaGo
             </h1>
             <p style={{ margin: "4px 0 0", color: t.textSoft, fontFamily: "Quicksand, sans-serif", fontSize: 13.5 }}>
@@ -1279,13 +1288,13 @@ export default function App() {
 
       {page === "login" && (
         <LoginPage
-          t={t} error={error} infoMessage={infoMessage} loading={loading}
+          t={t} mode={mode} error={error} infoMessage={infoMessage} loading={loading}
           onLogin={handleLogin} goSignup={() => { setError(""); setInfoMessage(""); setPage("signup"); }}
         />
       )}
       {page === "signup" && (
         <SignupPage
-          t={t} error={error} loading={loading}
+          t={t} mode={mode} error={error} loading={loading}
           onSignup={handleSignup} goLogin={() => { setError(""); setInfoMessage(""); setPage("login"); }}
         />
       )}
