@@ -442,9 +442,9 @@ function LoginPage({ t, onLogin, goSignup, error, infoMessage, loading }) {
 
   return (
     <AuthShell t={t}>
-      <div style={{ textAlign: "center", marginBottom: 22 }}>
-        <img src="/p__1_-removebg-preview.png" alt="SarFaGo Logo" style={{ width: 64, height: 64, objectFit: "contain" }} />
-        <h1 style={{ fontFamily: "'Baloo 2', cursive", color: t.primaryDeep, fontSize: 28, margin: "6px 0 2px" }}>
+      <div style={{ textAlign: "center", marginBottom: 18 }}>
+        <img src="/p__2_-removebg-preview.png" alt="SarFaGo Logo" style={{ width: 105, height: 105, objectFit: "contain", dropShadow: "0 4px 12px rgba(255,111,165,0.25)" }} />
+        <h1 style={{ fontFamily: "'Baloo 2', cursive", color: t.primaryDeep, fontSize: 30, margin: "4px 0 2px" }}>
           SarFaGo
         </h1>
         <p style={{ color: t.textSoft, fontSize: 13.5, fontFamily: "Quicksand, sans-serif" }}>
@@ -503,9 +503,9 @@ function SignupPage({ t, onSignup, goLogin, error, loading }) {
 
   return (
     <AuthShell t={t}>
-      <div style={{ textAlign: "center", marginBottom: 22 }}>
-        <img src="/p__1_-removebg-preview.png" alt="SarFaGo Logo" style={{ width: 64, height: 64, objectFit: "contain" }} />
-        <h1 style={{ fontFamily: "'Baloo 2', cursive", color: t.primaryDeep, fontSize: 26, margin: "6px 0 2px" }}>
+      <div style={{ textAlign: "center", marginBottom: 18 }}>
+        <img src="/p__2_-removebg-preview.png" alt="SarFaGo Logo" style={{ width: 105, height: 105, objectFit: "contain", dropShadow: "0 4px 12px rgba(255,111,165,0.25)" }} />
+        <h1 style={{ fontFamily: "'Baloo 2', cursive", color: t.primaryDeep, fontSize: 28, margin: "4px 0 2px" }}>
           Join SarFaGo
         </h1>
         <p style={{ color: t.textSoft, fontSize: 13.5, fontFamily: "Quicksand, sans-serif" }}>
@@ -898,8 +898,8 @@ function Dashboard({
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12, marginBottom: 18 }}>
           <div>
-            <h1 style={{ fontFamily: "'Baloo 2', cursive", color: t.primaryDeep, fontSize: 26, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-              <img src="/p__1_-removebg-preview.png" alt="SarFaGo Logo" style={{ width: 34, height: 34, objectFit: "contain" }} />
+            <h1 style={{ fontFamily: "'Baloo 2', cursive", color: t.primaryDeep, fontSize: 28, margin: 0, display: "flex", alignItems: "center", gap: 10 }}>
+              <img src="/p__2_-removebg-preview.png" alt="SarFaGo Logo" style={{ width: 48, height: 48, objectFit: "contain" }} />
               SarFaGo
             </h1>
             <p style={{ margin: "4px 0 0", color: t.textSoft, fontFamily: "Quicksand, sans-serif", fontSize: 13.5 }}>
